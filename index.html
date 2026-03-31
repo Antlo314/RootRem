@@ -35,13 +35,44 @@
                 <span class="bar"></span>
             </div>
             <ul class="nav-menu" id="nav-menu">
-                <li><a href="#collections" class="nav-link">Catalog</a></li>
+                <li class="has-mega">
+                    <a href="#" id="catalog-link" class="nav-link">Catalog <i class="fa-solid fa-chevron-down mix-icon" style="font-size: 0.7rem; margin-left: 2px;"></i></a>
+                    <!-- Mega Menu Takeover -->
+                    <div class="mega-menu" id="mega-menu">
+                        <div class="mega-container container">
+                            <div class="mega-header">
+                                <h3>Curated Apothecary</h3>
+                                <p>Plant-forward formulas carefully crafted in small batches.</p>
+                            </div>
+                            <div class="mega-grid">
+                                <a href="https://rootsandremedybotanicals.com/collections/whipped-body-butter" target="_blank" rel="noopener" class="mega-card">
+                                    <img src="images/roots_butter.png" alt="Whipped Butter">
+                                    <span>Whipped Butters</span>
+                                </a>
+                                <a href="https://rootsandremedybotanicals.com/collections/body-oil" target="_blank" rel="noopener" class="mega-card">
+                                    <img src="images/roots_oil.png" alt="Body Oils">
+                                    <span>Botanical Oils</span>
+                                </a>
+                                <a href="https://rootsandremedybotanicals.com/collections/3-wick-soy-candle" target="_blank" rel="noopener" class="mega-card">
+                                    <img src="images/roots_candle.png" alt="Soy Candles">
+                                    <span>Soy Candles</span>
+                                </a>
+                                <a href="https://rootsandremedybotanicals.com/collections/all" target="_blank" rel="noopener" class="mega-card all-products">
+                                    <div class="all-content">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span>Shop All</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
                 <li><a href="#about" class="nav-link">Our Story</a></li>
                 <li><a href="#faq" class="nav-link">FAQ</a></li>
                 <li><a href="https://rootsandremedybotanicals.com/pages/contact" class="nav-link" target="_blank" rel="noopener">Contact</a></li>
                 <li class="nav-icons">
                     <a href="https://rootsandremedybotanicals.com/customer_authentication/redirect" target="_blank" rel="noopener"><i class="fa-regular fa-user"></i></a>
-                    <a href="https://rootsandremedybotanicals.com/cart" target="_blank" rel="noopener" class="cart-icon"><i class="fa-solid fa-bag-shopping"></i></a>
+                    <a href="#" id="cart-drawer-trigger" class="cart-icon"><i class="fa-solid fa-bag-shopping"></i> <span class="cart-count">2</span></a>
                 </li>
             </ul>
         </div>
@@ -104,6 +135,59 @@
             <span>✧ PURE ESSENTIAL OILS</span>
             <span>✧ PLANT-FORWARD FORMULAS</span>
             <span>✧ CRUELTY FREE</span>
+        </div>
+    </section>
+
+    <!-- Shop the Look Interactive Canvas -->
+    <section class="interactive-canvas section bg-linen" id="shop-look">
+        <div class="container text-center reveal-up">
+            <span class="kicker">The Collection</span>
+            <h2 class="section-title">Shop The Look</h2>
+            <div class="divider center"></div>
+        </div>
+        <div class="canvas-wrapper container reveal-up mt-4">
+            <div class="canvas-image">
+                <img src="images/roots_lifestyle.png" alt="Roots and Remedy Collection Lifestyle">
+                
+                <!-- Hotspot 1: Butter -->
+                <div class="hotspot" style="top: 35%; left: 25%;">
+                    <div class="hotspot-dot"></div>
+                    <div class="hotspot-tooltip left-tooltip">
+                        <img src="images/roots_butter.png" alt="Whipped Butter">
+                        <div class="tooltip-info">
+                            <h4>Sacred Skin Butter</h4>
+                            <span class="price">$20.00</span>
+                        </div>
+                        <a href="https://rootsandremedybotanicals.com/collections/whipped-body-butter" target="_blank" rel="noopener" class="tooltip-btn"><i class="fa-solid fa-bag-shopping"></i> Add</a>
+                    </div>
+                </div>
+
+                <!-- Hotspot 2: Oil -->
+                <div class="hotspot" style="top: 45%; left: 45%;">
+                    <div class="hotspot-dot"></div>
+                    <div class="hotspot-tooltip bottom-tooltip">
+                        <img src="images/roots_oil.png" alt="Body Oil">
+                        <div class="tooltip-info">
+                            <h4>Sacred Infusion Oil</h4>
+                            <span class="price">$24.00</span>
+                        </div>
+                        <a href="https://rootsandremedybotanicals.com/collections/body-oil" target="_blank" rel="noopener" class="tooltip-btn"><i class="fa-solid fa-bag-shopping"></i> Add</a>
+                    </div>
+                </div>
+
+                <!-- Hotspot 3: Candle -->
+                <div class="hotspot" style="top: 40%; left: 80%;">
+                    <div class="hotspot-dot"></div>
+                    <div class="hotspot-tooltip right-tooltip">
+                        <img src="images/roots_candle.png" alt="Sacred Candle">
+                        <div class="tooltip-info">
+                            <h4>Sacred Space Candle</h4>
+                            <span class="price">$32.00</span>
+                        </div>
+                        <a href="https://rootsandremedybotanicals.com/collections/3-wick-soy-candle" target="_blank" rel="noopener" class="tooltip-btn"><i class="fa-solid fa-bag-shopping"></i> Add</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -277,6 +361,65 @@
     <a href="https://rootsandremedybotanicals.com/collections/all" class="floating-cta" target="_blank" rel="noopener">
         <i class="fa-solid fa-leaf"></i> Shop Collections
     </a>
+
+    <!-- Dynamic Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="shipping-progress">
+            <p class="shipping-text">You are <strong>$15.00</strong> away from free shipping!</p>
+            <div class="progress-bar-bg">
+                <div class="progress-fill" style="width: 70%;"></div>
+            </div>
+        </div>
+
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="images/roots_butter.png" alt="Whipped Butter">
+                <div class="item-details">
+                    <h4>Sacred Skin Whipped Butter</h4>
+                    <p class="item-variant">4 oz / Unscented</p>
+                    <div class="item-actions">
+                        <div class="qty-selector">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                        <span class="item-price">$20.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="images/roots_oil.png" alt="Botanical Oil">
+                <div class="item-details">
+                    <h4>Sacred Infusion Body Oil</h4>
+                    <p class="item-variant">Lavender</p>
+                    <div class="item-actions">
+                        <div class="qty-selector">
+                            <button>-</button>
+                            <span>1</span>
+                            <button>+</button>
+                        </div>
+                        <span class="item-price">$24.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span>$44.00</span>
+            </div>
+            <p class="cart-note">Taxes and shipping calculated at checkout.</p>
+            <a href="https://rootsandremedybotanicals.com/checkout" target="_blank" rel="noopener" class="btn btn-primary w-100">Checkout</a>
+        </div>
+    </aside>
 
     <!-- Scripts -->
     <script src="scripts/main.js"></script>

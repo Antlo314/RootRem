@@ -87,4 +87,72 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+    // --- Cart Drawer Logic ---
+    const cartTrigger = document.getElementById('cart-drawer-trigger');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const closeCartBtn = document.getElementById('close-cart');
+
+    if (cartTrigger && cartDrawer && cartOverlay && closeCartBtn) {
+        const openCart = (e) => {
+            e.preventDefault();
+            cartDrawer.classList.add('active');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        };
+
+        const closeCart = () => {
+            cartDrawer.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        cartTrigger.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+    }
+
+    // --- Specific Mega Menu Mobile Toggle ---
+    const catalogLink = document.getElementById('catalog-link');
+    const megaMenuEle = document.getElementById('mega-menu');
+    if (catalogLink && megaMenuEle) {
+        catalogLink.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                megaMenuEle.classList.toggle('mobile-open');
+                if (megaMenuEle.classList.contains('mobile-open')) {
+                    megaMenuEle.style.display = 'block';
+                    megaMenuEle.style.position = 'relative';
+                    megaMenuEle.style.top = '0';
+                    megaMenuEle.style.opacity = '1';
+                    megaMenuEle.style.visibility = 'visible';
+                } else {
+                    megaMenuEle.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    // --- Interactive Canvas Hotspots (Mobile tap support) ---
+    const hotspots = document.querySelectorAll('.hotspot');
+    hotspots.forEach(hotspot => {
+        hotspot.addEventListener('click', (e) => {
+            // Check if user clicked inside the tooltip (like hitting standard Add to Cart link)
+            if (e.target.closest('.hotspot-tooltip')) return;
+
+            const isActive = hotspot.classList.contains('active');
+            hotspots.forEach(h => h.classList.remove('active'));
+            if (!isActive) {
+                hotspot.classList.add('active');
+            }
+        });
+    });
+
+    // Close hotspots if clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.hotspot')) {
+            hotspots.forEach(h => h.classList.remove('active'));
+        }
+    });
+
 });
